@@ -1,0 +1,28 @@
+name = "mindvault-api"
+main = "src/index.ts"
+compatibility_date = "2026-01-01"
+workers_dev = true
+
+[[r2_buckets]]
+binding = "MEDIA_BUCKET"
+bucket_name = "mindvault-media"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mindvault-db"
+# Replace with the UUID returned by: npx wrangler d1 create mindvault-db
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[vars]
+# Optional R2 public URL, e.g. "https://pub-xxxx.r2.dev" or "https://media.example.com"
+PUBLIC_MEDIA_BASE_URL = ""
+# Restrict in production to your Pages URL + extension origin (use * in local .dev.vars)
+ALLOWED_ORIGINS = "https://your-gallery.pages.dev,chrome-extension://*"
+# Second Brain sync mode: "off" (default) | "github" | "gateway"
+SB_MODE = "off"
+GITHUB_OWNER = "your-github-username"
+GITHUB_REPO = "your-second-brain"
+GITHUB_BRANCH = "main"
+GITHUB_INBOX_DIR = "00-Inbox"
+SECOND_BRAIN_INDEX_NOTE = "Posts do X — Índice por Categoria"
