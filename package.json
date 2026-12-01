@@ -1,0 +1,14 @@
+{
+  "name": "mindvault-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MindVault: Visual personal library (Edge MV3 Extension + Cloudflare Worker/R2/D1 + Masonry Web Gallery)",
+  "scripts": {
+    "install:all": "npm --prefix worker install && npm --prefix extension install && npm --prefix web install",
+    "typecheck": "npm --prefix worker run typecheck && npm --prefix extension run typecheck && npm --prefix web run typecheck",
+    "lint": "npm --prefix worker run lint && npm --prefix extension run lint && npm --prefix web run lint",
+    "test": "npm --prefix worker test && npm --prefix extension test && npm --prefix web test",
+    "build": "npm --prefix extension run build && npm --prefix web run build && npm --prefix worker run dry-run",
+    "verify": "npm run typecheck && npm run lint && npm test && npm run build"
+  }
+}

@@ -1,0 +1,57 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install npm dependencies
+        run: |
+          npm --prefix worker ci
+          npm --prefix extension ci
+          npm --prefix web ci
+
+      - name: Run full verification
+        run: npm run verify
+
+      - name: Package Edge extension zip & SHA256SUMS
+        run: |
+          mkdir -p release-assets stage-ext
+          cp extension/manifest.json extension/*.html extension/*.css stage-ext/
+          cp -r extension/dist extension/icons stage-ext/
+          (cd stage-ext && zip -r "../release-assets/mindvault-extension-${GITHUB_REF_NAME}.zip" .)
+          (cd release-assets && sha256sum "mindvault-extension-${GITHUB_REF_NAME}.zip" > SHA256SUMS.txt)
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NOTES_FILE="docs/release-notes-${GITHUB_REF_NAME#v}.md"
+          if [ -f "$NOTES_FILE" ]; then
+            gh release create "$GITHUB_REF_NAME" \
+              "release-assets/mindvault-extension-${GITHUB_REF_NAME}.zip" \
+              "release-assets/SHA256SUMS.txt" \
+              --title "MindVault $GITHUB_REF_NAME" \
+              --notes-file "$NOTES_FILE"
+          else
+            gh release create "$GITHUB_REF_NAME" \
+              "release-assets/mindvault-extension-${GITHUB_REF_NAME}.zip" \
+              "release-assets/SHA256SUMS.txt" \
+              --title "MindVault $GITHUB_REF_NAME" \
+              --generate-notes
+          fi

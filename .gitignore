@@ -1,0 +1,47 @@
+# 1. Secrets & private local configs
+.env
+.env.*
+!.env.example
+.dev.vars
+**/.dev.vars
+*.pem
+*.key
+*.p12
+secrets/
+*.kdbx
+credentials*
+service-account*.json
+worker/wrangler.prod.toml
+DECISOES.md
+docs/PENDENCIAS.md
+docs/REVISAO-*.md
+
+# 2. Build artifacts & dependencies (keep extension/dist built for Edge Load unpacked)
+out/
+node_modules/
+**/node_modules/
+worker/dist/
+web/dist/
+.wrangler/
+**/.wrangler/
+coverage/
+**/coverage/
+*.tsbuildinfo
+
+# 3. Local runtime data
+*.log
+*.jsonl
+*.sqlite
+*.db
+
+# 4. IDE & OS files
+.vs/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# 5. Scratch & temporary captures
+tmp/
+scratch/
