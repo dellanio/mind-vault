@@ -1,0 +1,27 @@
+.mindvault-tweet-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 118, 92, 0.35);
+  background: rgba(255, 118, 92, 0.1);
+  color: inherit;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 120ms ease;
+}
+
+.mindvault-tweet-btn:hover {
+  background: rgba(255, 118, 92, 0.22);
+  border-color: rgba(255, 118, 92, 0.75);
+  transform: translateY(-1px);
+}
+
+.mindvault-tweet-btn:active {
+  transform: translateY(0);
+}

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MindVault — Opções</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main class="opt-wrap">
+      <header class="opt-header">
+        <span class="opt-logo">🧠</span>
+        <div>
+          <h1>Configurações do MindVault</h1>
+          <p>Armazenado localmente em <code>chrome.storage.local</code> — nenhum segredo vai para o código.</p>
+        </div>
+      </header>
+
+      <form id="options-form" class="opt-form">
+        <section class="opt-card">
+          <h2>Backend Cloudflare Worker</h2>
+          <label class="opt-field">
+            <span>URL da API do Worker *</span>
+            <input id="apiUrl" type="url" placeholder="https://mindvault-api.seu-subdominio.workers.dev" required />
+          </label>
+          <label class="opt-field">
+            <span>API Token (Bearer) *</span>
+            <input id="apiToken" type="password" placeholder="Seu segredo configurado em wrangler secret put API_TOKEN" required />
+          </label>
+          <label class="opt-field">
+            <span>URL da Galeria Web (Cloudflare Pages, opcional)</span>
+            <input id="galleryUrl" type="url" placeholder="https://mindvault.pages.dev" />
+          </label>
+        </section>
+
+        <section class="opt-card">
+          <h2>Second Brain Webhook / MCP (opcional)</h2>
+          <p class="opt-help">
+            O Worker já envia a nota <code>.md</code> para o GitHub (<code>00-Inbox/</code>) quando <code>GITHUB_TOKEN</code> está configurado no Worker. Preencha abaixo apenas se quiser também notificar um endpoint/MCP direto pelo navegador.
+          </p>
+          <label class="opt-field">
+            <span>URL do Webhook / MCP do Second Brain</span>
+            <input id="secondBrainWebhookUrl" type="url" placeholder="https://seu-endpoint-mcp.exemplo.com/ingest" />
+          </label>
+          <label class="opt-field">
+            <span>Token do Webhook / MCP</span>
+            <input id="secondBrainWebhookToken" type="password" placeholder="Token Bearer opcional" />
+          </label>
+        </section>
+
+        <div class="opt-actions">
+          <button id="btn-test" type="button" class="opt-secondary">Testar conexão</button>
+          <button type="submit" class="opt-primary">Salvar configurações</button>
+        </div>
+
+        <div id="opt-status" class="opt-status hidden" role="status"></div>
+      </form>
+    </main>
+
+    <script type="module" src="dist/options.js"></script>
+  </body>
+</html>

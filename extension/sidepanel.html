@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MindVault</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <header class="mv-header">
+      <div class="mv-brand">
+        <span class="mv-logo">🧠</span>
+        <div>
+          <h1>MindVault</h1>
+          <p class="mv-subtitle">Captura visual & Second Brain</p>
+        </div>
+      </div>
+      <div class="mv-header-actions">
+        <button id="btn-open-gallery" type="button" class="mv-icon-btn" title="Abrir Galeria">↗</button>
+        <button id="btn-open-options" type="button" class="mv-icon-btn" title="Configurações">⚙</button>
+      </div>
+    </header>
+
+    <nav class="mv-tabs">
+      <button id="tab-capture" type="button" class="mv-tab active">Capturar</button>
+      <button id="tab-search" type="button" class="mv-tab">Buscar</button>
+    </nav>
+
+    <main>
+      <div id="config-warning" class="mv-banner hidden">
+        Configure o Worker e Token antes de salvar.
+        <button id="btn-go-options" type="button">Abrir Opções</button>
+      </div>
+
+      <section id="panel-capture" class="mv-panel">
+        <div id="empty-capture" class="mv-empty hidden">
+          Clique com o botão direito em qualquer imagem/texto, use <strong>🧠 MindVault</strong> no X.com ou pressione <kbd>Ctrl+Shift+S</kbd>.
+        </div>
+
+        <form id="capture-form" class="mv-form">
+          <div id="preview-wrap" class="mv-preview hidden">
+            <img id="preview-img" alt="Preview da captura" />
+            <span id="preview-badge" class="mv-badge">orig</span>
+          </div>
+
+          <div id="tweet-context-card" class="mv-tweet-card hidden">
+            <div class="mv-tweet-meta">
+              <strong id="ctx-author"></strong>
+              <span id="ctx-source-badge" class="mv-pill">X.com</span>
+            </div>
+            <p id="ctx-tweet-text" class="mv-tweet-text"></p>
+          </div>
+
+          <label class="mv-field">
+            <span>Título</span>
+            <input id="input-title" type="text" placeholder="Título curto e específico" required />
+          </label>
+
+          <label class="mv-field">
+            <span>Sua nota / descrição</span>
+            <textarea id="input-note" rows="3" placeholder="Por que você salvou isso? (Ctrl+Enter para salvar)"></textarea>
+          </label>
+
+          <div class="mv-field">
+            <span>Tags (até 5, kebab-case)</span>
+            <div class="mv-tag-input-row">
+              <input id="input-tag" type="text" placeholder="Ex.: Referência UI" />
+              <button id="btn-add-tag" type="button" class="mv-secondary-btn">+</button>
+            </div>
+            <div id="tag-chips" class="mv-chips"></div>
+          </div>
+
+          <label class="mv-field">
+            <span>URL da fonte</span>
+            <input id="input-source-url" type="url" placeholder="https://..." />
+          </label>
+
+          <div class="mv-actions">
+            <button id="btn-save" type="submit" class="mv-primary-btn">Salvar no MindVault</button>
+          </div>
+
+          <div id="save-status" class="mv-status hidden" role="status"></div>
+        </form>
+      </section>
+
+      <section id="panel-search" class="mv-panel hidden">
+        <div class="mv-search-bar">
+          <input id="search-input" type="search" placeholder="Buscar notas, @autor, #tags..." />
+        </div>
+        <div id="search-results" class="mv-results"></div>
+      </section>
+    </main>
+
+    <script type="module" src="dist/sidepanel.js"></script>
+  </body>
+</html>
