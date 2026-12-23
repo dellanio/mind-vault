@@ -14,7 +14,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "hono": "^4.7.10",
+    "hono": "^4.13.26",
     "yaml": "^2.7.1"
   },
   "devDependencies": {
